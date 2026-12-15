@@ -2,10 +2,14 @@ import { app, BrowserWindow, dialog, Notification, shell } from "electron";
 import type { GuardedIpcRegistrar } from "./guarded-ipc.js";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { materializeAndOpenAttachment } from "./attachment-open.js";
+import { openProjectFile } from "./project-file-link.js";
 import { handleAttachmentSave } from "./attachment-save.js";
 import { setMenuBarUnread } from "../shell/menu-bar.js";
 
-export function registerSurfaceIpcHandlers(ipc: GuardedIpcRegistrar): void {
+export function registerSurfaceIpcHandlers(
+  ipc: GuardedIpcRegistrar,
+  getAgentsRoot: () => string | null,
+): void {
   // Live OS notifications keyed by the renderer-supplied notification id (the
   // backend notification row id). Retained so `notification:dismiss` can
   // `.close()` the exact alert when the backend reports it was read.
@@ -23,6 +27,10 @@ export function registerSurfaceIpcHandlers(ipc: GuardedIpcRegistrar): void {
   });
 
   ipc.handle("app:getVersion", () => app.getVersion());
+
+  ipc.handle("shell:openProjectFile", (_event, href: unknown) =>
+    openProjectFile(href, getAgentsRoot(), (url) => shell.openExternal(url)),
+  );
 
   ipc.handle("shell:openExternal", async (_event, url: string) => {
     if (typeof url !== "string") return;

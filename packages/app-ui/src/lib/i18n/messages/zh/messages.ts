@@ -49,6 +49,8 @@ export const messages: Translation<typeof en> = {
   diagram: "图表",
   loading: "正在加载…",
   selectText: "选择文本",
+  projectFileUnavailable: "无法在此设备上打开该项目文件。",
+  copyPath: "复制路径",
   copyMarkdown: "复制 Markdown",
   unsave: "取消收藏",
   saveMessage: "收藏消息",

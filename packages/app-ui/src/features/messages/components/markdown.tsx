@@ -41,6 +41,7 @@ import {
 } from "./markdown-static-refs";
 import { CodeBlock, extractLang, extractText, OversizedContent } from "./markdown-blocks";
 import { useLocale } from "@/lib/i18n";
+import { isFileLink, openFileLink } from "../model/file-link";
 
 interface MarkdownProps {
   content: string;
@@ -223,7 +224,7 @@ function MarkdownInner({
             url.startsWith(CONVERSATION_PREFIX) ||
             url.startsWith(TASK_PREFIX) ||
             url.startsWith(BARE_TASK_PREFIX) ||
-            (key === "href" && isReferenceScheme(url))
+            (key === "href" && (isReferenceScheme(url) || isFileLink(url)))
               ? url
               : defaultUrlTransform(url)
           }
@@ -455,6 +456,20 @@ function MarkdownInner({
                   return <TaskRef taskNumber={taskNumber} bare />;
                 }
                 return <span>{children}</span>;
+              }
+              // A local path is an action, never a navigable file: URL (including
+              // middle clicks). Only the desktop can resolve it against its host.
+              if (href && isFileLink(href)) {
+                return (
+                  <button
+                    type="button"
+                    className="cursor-pointer text-accent underline underline-offset-2 hover:text-accent-hover"
+                    title={href}
+                    onClick={() => void openFileLink(href)}
+                  >
+                    {children}
+                  </button>
+                );
               }
               return (
                 <a

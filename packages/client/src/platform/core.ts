@@ -82,6 +82,7 @@ export interface ClientAdapter {
 
 export interface FileCapability {
   openExternal(url: string): Promise<void>;
+  openProjectFile?(href: string): Promise<boolean>;
   /** Omitted when the host cannot hand attachment files to external apps. */
   openAttachmentExternal?(input: {
     attachmentId: string;

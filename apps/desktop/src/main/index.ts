@@ -196,6 +196,7 @@ function backendFetch(input: string | URL, init?: RequestInit): Promise<Response
   }
   return fetchBackendWithNetworkPolicy(fetch, input, { ...init, headers });
 }
+import { resolveComputerSlotPaths } from "@silverhand/shared/app-data-layout";
 import { registerSurfaceIpcHandlers } from "./ipc/surface-ipc.js";
 import { createAppUpdateController } from "./update/app-update-engine.js";
 import {
@@ -2669,7 +2670,11 @@ guardedIpc.handle("boot:reportIssue", async () => {
   if (bootState.kind === "failed") await shell.openExternal(issueUrl(bootState));
 });
 
-registerSurfaceIpcHandlers(guardedIpc);
+registerSurfaceIpcHandlers(guardedIpc, () =>
+  localHostClaim.status === "claimed"
+    ? resolveComputerSlotPaths(silverhandDir(), localHostClaim.hostId).agents
+    : null,
+);
 registerAppUpdateIpcHandlers(guardedIpc, () => appUpdate);
 registerSelectionExportIpcHandlers(guardedIpc);
 

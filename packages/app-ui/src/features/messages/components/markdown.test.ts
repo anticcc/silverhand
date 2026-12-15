@@ -1927,3 +1927,27 @@ describe("Markdown locators (#task:2120)", () => {
     });
   }
 });
+
+describe("chat file links", () => {
+  it.each([
+    "/Users/test/project-files/screen.png",
+    "file:///Users/test/project-files/index.html#W0815",
+  ])("offers a file action without exposing a navigable href for %s", (href) => {
+    const html = render(`[Report](${href})`);
+    expect(html).toContain("<button");
+    expect(html).toContain(`title="${href}"`);
+    expect(html).not.toContain("href=");
+  });
+
+  it("keeps local files inert in exports and does not allow file image sources", () => {
+    const html = renderToStaticMarkup(
+      React.createElement(Markdown, {
+        content: "[Report](/tmp/report.html)",
+        interactive: false,
+      }),
+    );
+    expect(html).toContain("Report");
+    expect(html).not.toMatch(/<button|href=/);
+    expect(render("![private](file:///tmp/private.png)")).not.toContain("file://");
+  });
+});
