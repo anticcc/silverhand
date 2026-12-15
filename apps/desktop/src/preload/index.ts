@@ -123,6 +123,8 @@ const api: DesktopBridge = {
   revealLogs: (): Promise<void> => ipcRenderer.invoke("boot:revealLogs"),
   copyDiagnostics: (): Promise<void> => ipcRenderer.invoke("boot:copyDiagnostics"),
   reportIssue: (): Promise<void> => ipcRenderer.invoke("boot:reportIssue"),
+  openProjectFile: (href: string): Promise<boolean> =>
+    ipcRenderer.invoke("shell:openProjectFile", href),
   openExternal: (url: string): Promise<void> => ipcRenderer.invoke("shell:openExternal", url),
   setPinchZoom: setPreviewPinchZoom,
   /** Materialize attachment bytes to ONE stable per-id scratch file and

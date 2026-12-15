@@ -74,6 +74,7 @@ export interface DesktopBridge {
   copyDiagnostics(): Promise<void>;
   reportIssue(): Promise<void>;
   openExternal(url: string): Promise<void>;
+  openProjectFile(href: string): Promise<boolean>;
   openAttachmentExternal(input: {
     attachmentId: string;
     filename: string;

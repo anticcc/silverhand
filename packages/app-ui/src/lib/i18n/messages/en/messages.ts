@@ -46,6 +46,8 @@ export const messages = {
   diagram: "Diagram",
   loading: "Loading…",
   selectText: "Select text",
+  projectFileUnavailable: "This project file can’t be opened on this device.",
+  copyPath: "Copy path",
   copyMarkdown: "Copy markdown",
   unsave: "Unsave",
   saveMessage: "Save message",

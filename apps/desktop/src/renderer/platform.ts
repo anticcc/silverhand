@@ -37,6 +37,7 @@ export function createDesktopPlatform(
       openEventSocket: (url) => new WebSocket(url),
     },
     files: {
+      openProjectFile: (href) => bridge.openProjectFile(href),
       openExternal: (url) => bridge.openExternal(url),
       openAttachmentExternal: (input) => bridge.openAttachmentExternal(input),
       saveAttachment: (input) => bridge.saveAttachment(input),
